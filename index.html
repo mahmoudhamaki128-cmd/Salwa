@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Salwa 💌</title>
+<meta name="theme-color" content="#2a0a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#2a0a1c; --wine:#5a1230; --rose:#e8658b; --blush:#ffc7d6;
+    --gold:#f2c98a; --cream:#fbf1e3; --ink:#4a2a1a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--cream); font-family:"Quicksand","Segoe UI",Tahoma,sans-serif;
+    background:radial-gradient(1200px 800px at 50% -10%, #7a1a45 0%, var(--wine) 35%, var(--plum) 100%) fixed;
+    min-height:100vh; overflow-x:hidden;
+  }
+  .hidden{display:none !important}
+  section{min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:32px 20px; text-align:center; position:relative; z-index:2}
+  .in{animation:fadeUp .9s ease both}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(28px)}to{opacity:1; transform:none}}
+  .wrap{width:100%; max-width:520px}
+  h2{font-family:"Dancing Script",cursive; font-size:2.5rem; margin:0 0 6px; color:var(--gold); font-weight:700; line-height:1.2}
+  .sub{opacity:.88; margin:0 0 22px; font-size:1.05rem; font-weight:500}
+  .script{font-family:"Great Vibes",cursive}
+
+  .btn{
+    font:inherit; font-weight:700; font-size:1.1rem; color:#4a1230; cursor:pointer; border:0;
+    border-radius:999px; padding:14px 36px; margin-top:22px;
+    background:linear-gradient(135deg,#ffe3a8,#f2c98a 55%,#e8a96a);
+    box-shadow:0 10px 26px rgba(242,201,138,.35); transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:scale(1.05)} .btn:active{transform:scale(.97)}
+
+  #bg{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden}
+  .fh{position:absolute; bottom:-40px; opacity:0; animation:rise linear forwards}
+  @keyframes rise{0%{transform:translateY(0) rotate(0); opacity:0}10%{opacity:.6}100%{transform:translateY(-110vh) rotate(25deg); opacity:0}}
+
+  #mute{position:fixed; top:14px; right:14px; z-index:50; width:44px; height:44px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.35); color:#fff; font-size:20px; cursor:pointer; display:none}
+
+  /* Envelope */
+  .env{position:relative; width:290px; height:200px; margin:26px auto 0; perspective:900px}
+  .env .back{position:absolute; inset:0; background:#d9456f; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .env .paper{position:absolute; left:14px; right:14px; top:16px; height:150px; background:var(--cream); border-radius:6px;
+    transition:transform .9s ease .5s; display:flex; align-items:center; justify-content:center;
+    font-family:"Dancing Script",cursive; color:var(--wine); font-size:1.7rem; font-weight:700}
+  .env .front{position:absolute; inset:0; border-radius:10px; background:#d9456f; z-index:2}
+  .env .front::after{content:""; position:absolute; left:0; right:0; bottom:0; height:62%;
+    background:#c43a62; clip-path:polygon(0 100%,50% 18%,100% 100%); border-radius:0 0 10px 10px}
+  .env .flap{position:absolute; left:0; right:0; top:0; height:58%; background:#b8325a; transform-origin:top;
+    clip-path:polygon(0 0,100% 0,50% 100%); transition:transform .7s ease; z-index:4}
+  .env .seal{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:34px; z-index:6;
+    animation:beat 1.2s infinite; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  @keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.18)}}
+  .env.open .flap{transform:rotateX(180deg); z-index:1}
+  .env.open .paper{transform:translateY(-70px)}
+  .env.open .seal{display:none}
+
+  /* Letter */
+  .letter{
+    background:
+      radial-gradient(circle at 10% 10%, rgba(176,120,50,.22), transparent 40%),
+      radial-gradient(circle at 90% 95%, rgba(176,120,50,.28), transparent 45%),
+      #f4e3c0;
+    color:var(--ink); border-radius:6px 18px 8px 22px; padding:30px 26px 34px; text-align:left; position:relative;
+    box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 0 40px rgba(150,100,40,.25);
+  }
+  .letter::before{content:"❤"; position:absolute; top:-14px; right:18px; font-size:40px; color:#c4223f; transform:rotate(14deg);
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+  .letter h3{font-family:"Dancing Script",cursive; font-size:2rem; margin:0 0 14px; color:#6b1d3a; line-height:1.2}
+  .letter p.line{font-family:"Caveat",cursive; font-size:1.55rem; line-height:1.5; margin:0 0 12px; opacity:0; transform:translateY(10px);
+    transition:opacity 1s ease, transform 1s ease; font-weight:500}
+  .letter p.line.on{opacity:1; transform:none}
+  .letter .sig{font-family:"Dancing Script",cursive; font-size:1.9rem; color:#6b1d3a; margin-top:0}
+  .letter .fy{font-family:"Great Vibes",cursive; font-size:2.3rem; color:#6b1d3a; line-height:1.2; margin-bottom:0}
+
+  /* Photos */
+  .polas{display:flex; flex-wrap:wrap; gap:26px; justify-content:center}
+  .pola{background:#fff; padding:10px 10px 14px; border-radius:6px; width:240px; color:#5a1230; margin:0;
+    box-shadow:0 16px 36px rgba(0,0,0,.45); transition:transform .4s}
+  .pola:nth-child(1){transform:rotate(-3.5deg)} .pola:nth-child(2){transform:rotate(3deg)}
+  .pola:hover{transform:rotate(0) scale(1.04)}
+  .pola img{display:block; width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:3px}
+  .pola figcaption{font-family:"Dancing Script",cursive; font-size:1.4rem; font-weight:700; margin-top:10px}
+
+  .collage{max-width:320px; margin:0 auto; border-radius:14px; overflow:hidden; border:4px solid var(--gold);
+    box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .collage img{display:block; width:100%; height:auto}
+
+  /* Counter */
+  .count{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:6px 0 4px}
+  .count div{background:rgba(255,255,255,.1); border:1px solid rgba(242,201,138,.35); border-radius:16px; padding:14px 4px}
+  .count b{display:block; font-size:1.9rem; color:var(--gold); font-weight:700}
+  .count span{font-size:.85rem; opacity:.85}
+
+  /* Reasons */
+  .reasons{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .flip{perspective:800px; height:128px; cursor:pointer}
+  .flip .in2{position:relative; width:100%; height:100%; transition:transform .7s; transform-style:preserve-3d}
+  .flip.on .in2{transform:rotateY(180deg)}
+  .flip .f,.flip .b{position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; display:flex;
+    align-items:center; justify-content:center; padding:10px; font-weight:600; line-height:1.4}
+  .flip .f{background:linear-gradient(135deg,#e8658b,#b8325a); font-size:2rem; box-shadow:0 8px 18px rgba(0,0,0,.35)}
+  .flip .b{background:var(--cream); color:var(--wine); transform:rotateY(180deg); font-size:1rem}
+
+  /* Hug card */
+  .hug{width:270px; margin:0 auto; color:var(--wine); border-radius:14px; padding:18px 14px 16px; cursor:pointer;
+    border:10px solid transparent;
+    background:linear-gradient(var(--cream),var(--cream)) padding-box,
+      repeating-linear-gradient(90deg,#e8658b 0 10px,#fff 10px 22px) border-box;
+    box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .hug .t{font-family:"Dancing Script",cursive; font-size:1.55rem; font-weight:700; line-height:1.25; min-height:64px}
+  .hug svg{width:100%; height:auto; display:block; overflow:visible}
+  .arm{transition:transform .8s cubic-bezier(.3,1.4,.5,1); transform-box:view-box}
+  .arm.l{transform-origin:130px 150px; transform:rotate(-78deg)}
+  .arm.r{transform-origin:130px 150px; transform:rotate(78deg)}
+  .hug.open .arm{transform:rotate(0)}
+  .hug .love{font-family:"Dancing Script",cursive; font-size:1.7rem; font-weight:700; margin-top:2px}
+  .hint-tap{font-size:.95rem; opacity:.85; margin-top:14px}
+
+  /* Cipher */
+  .cipher{font-family:ui-monospace,Consolas,monospace; font-size:1.7rem; letter-spacing:.12em; color:var(--gold);
+    background:rgba(0,0,0,.3); border:1px dashed var(--gold); border-radius:14px; padding:16px 10px; margin:14px 0; word-break:break-word}
+  input.ans{width:100%; font:inherit; font-size:1.2rem; text-align:center; padding:13px; border-radius:14px;
+    border:2px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff; outline:none}
+  input.ans:focus{border-color:var(--gold)}
+  input.ans::placeholder{color:rgba(255,255,255,.5)}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+  .msg{min-height:28px; margin-top:12px; font-weight:700}
+  .ghost{background:none; border:0; color:var(--blush); font:inherit; text-decoration:underline; cursor:pointer; margin-top:10px}
+
+  /* Cake */
+  .cake{position:relative; width:230px; height:210px; margin:22px auto 6px}
+  .cake .l1,.cake .l2{position:absolute; left:50%; transform:translateX(-50%); border-radius:14px}
+  .cake .l1{bottom:0; width:230px; height:78px; background:linear-gradient(#f7a8c0,#e8658b)}
+  .cake .l2{bottom:78px; width:170px; height:62px; background:linear-gradient(#fff4e6,#ffd9b0)}
+  .cake .drip{position:absolute; bottom:132px; left:50%; transform:translateX(-50%); width:170px; height:22px; background:#fff;
+    border-radius:14px 14px 30px 30px; opacity:.95}
+  .cake .plate{position:absolute; bottom:-12px; left:50%; transform:translateX(-50%); width:270px; height:14px; background:#f2c98a; border-radius:50%}
+  .candles{position:absolute; bottom:140px; left:0; right:0; display:flex; justify-content:center; gap:26px}
+  .candle{width:10px; height:46px; background:repeating-linear-gradient(45deg,#ffe6a8 0 6px,#f09 6px 12px); border-radius:3px; position:relative}
+  .flame{position:absolute; top:-26px; left:50%; width:16px; height:26px; transform:translateX(-50%);
+    background:radial-gradient(circle at 50% 70%, #fff7c2, #ffb52e 60%, rgba(255,120,0,0) 72%);
+    border-radius:50% 50% 50% 50% / 62% 62% 38% 38%; animation:flick .25s infinite alternate; filter:drop-shadow(0 0 10px #ffb52e)}
+  @keyframes flick{from{transform:translateX(-50%) scale(1,1) rotate(-3deg)}to{transform:translateX(-50%) scale(.92,1.08) rotate(3deg)}}
+  .out .flame{display:none}
+  .out .candle::after{content:""; position:absolute; top:-30px; left:50%; width:6px; height:30px; background:rgba(255,255,255,.5); border-radius:50%;
+    filter:blur(4px); animation:smoke 2.2s ease-out forwards}
+  @keyframes smoke{to{transform:translateY(-50px) scale(2); opacity:0}}
+
+  .final h1{font-family:"Dancing Script",cursive; font-size:2.6rem; line-height:1.25; margin:8px 0; color:var(--gold);
+    text-shadow:0 0 26px rgba(242,201,138,.55)}
+  .final p{font-size:1.15rem; line-height:1.8; font-weight:500}
+  .gift-box{margin-top:18px; background:rgba(255,255,255,.12); border:1px solid rgba(242,201,138,.5); border-radius:18px; padding:18px;
+    font-size:1.15rem; font-weight:600; animation:fadeUp .8s both}
+  .gift-box img{display:block; width:190px; height:190px; object-fit:cover; border-radius:50%; margin:0 auto 12px;
+    border:4px solid var(--gold); box-shadow:0 10px 26px rgba(0,0,0,.45)}
+
+  .conf{position:fixed; top:-30px; z-index:60; pointer-events:none; animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(112vh) rotate(600deg); opacity:.9}}
+  footer{position:relative; z-index:2; text-align:center; padding:0 0 30px; opacity:.6; font-size:.9rem}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important; transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<audio id="bgm" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+<button id="mute" aria-label="Toggle sound">🔊</button>
+
+<!-- 1) Envelope -->
+<section id="intro">
+  <div class="wrap">
+    <h2>To Salwa ❤️</h2>
+    <p class="sub">There's a little something from Mahmoud for your birthday...</p>
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="paper">Happy Birthday</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">💗</div>
+    </div>
+    <button class="btn" id="openBtn">Click here 💌</button>
+  </div>
+</section>
+
+<!-- 2) Letter -->
+<section id="letterSec" class="hidden">
+  <div class="wrap">
+    <div class="letter">
+      <h3>Dear Salwa, my fiancée and my love ❤️</h3>
+      <p class="line">Happy birthday to the best thing that has ever happened to me.</p>
+      <p class="line">Since last October, since the day you walked into my life, everything became calmer, warmer, and brighter. I used to think love only happened in movies, until I met you.</p>
+      <p class="line">What we have started so simply and grew without us even noticing. Today you are my fiancée, and God willing, soon you will be my home, my peace, and my whole world.</p>
+      <p class="line">Thank you for choosing me every single day, for being so patient with me, and for a smile that fixes my day no matter how heavy it was.</p>
+      <p class="line">I promise to stand by you in the happy times and the hard ones, and to try to be better today than I was yesterday, for you.</p>
+      <p class="line">I love you, Salwa, and I love every moment with you.</p>
+      <p class="line fy script">Forever yours,</p>
+      <p class="line sig">Mahmoud</p>
+    </div>
+    <button class="btn hidden" id="toPhotos">Keep going 💫</button>
+  </div>
+</section>
+
+<!-- 3) Photos -->
+<section id="photos" class="hidden">
+  <div class="wrap">
+    <h2>Moments I'll never forget 📸</h2>
+    <p class="sub">And so many more to come</p>
+    <div class="polas">
+      <figure class="pola"><img src="photos/us.jpg" alt="Salwa and Mahmoud" loading="lazy"><figcaption>Our beautiful night 💍</figcaption></figure>
+      <figure class="pola"><img src="photos/her.jpg" alt="Salwa" loading="lazy"><figcaption>My favorite person ❤️</figcaption></figure>
+    </div>
+    <button class="btn" id="toCount">Keep going 💫</button>
+  </div>
+</section>
+
+<!-- 3b) Memories collage -->
+<section id="memories" class="hidden">
+  <div class="wrap">
+    <h2>Our little memories 🌹</h2>
+    <p class="sub">Every picture is a day I'd live again</p>
+    <div class="collage"><img src="photos/memories.jpg" alt="Our memories" loading="lazy"></div>
+    <button class="btn" id="toCounter">Keep going 💫</button>
+  </div>
+</section>
+
+<!-- 4) Counter -->
+<section id="counter" class="hidden">
+  <div class="wrap">
+    <h2>With you since October ⏳</h2>
+    <p class="sub">Every second of it has been better than the one before</p>
+    <div class="count">
+      <div><b id="cd">0</b><span>days</span></div>
+      <div><b id="ch">0</b><span>hours</span></div>
+      <div><b id="cm">0</b><span>minutes</span></div>
+      <div><b id="cs">0</b><span>seconds</span></div>
+    </div>
+    <p class="sub" style="margin-top:14px">...and I love you more in every single one ❤️</p>
+    <button class="btn" id="toReasons">Keep going 💫</button>
+  </div>
+</section>
+
+<!-- 5) Reasons -->
+<section id="reasons" class="hidden">
+  <div class="wrap">
+    <h2>Why I love you 💗</h2>
+    <p class="sub">Tap each heart</p>
+    <div class="reasons">
+      <div class="flip"><div class="in2"><div class="f">💗</div><div class="b">Your smile, which melts away any tiredness</div></div></div>
+      <div class="flip"><div class="in2"><div class="f">💗</div><div class="b">Your kindness and your beautiful heart</div></div></div>
+      <div class="flip"><div class="in2"><div class="f">💗</div><div class="b">That you're by my side in everything</div></div></div>
+      <div class="flip"><div class="in2"><div class="f">💗</div><div class="b">You understand me even when I say nothing</div></div></div>
+      <div class="flip"><div class="in2"><div class="f">💗</div><div class="b">The peace I feel when I'm with you</div></div></div>
+      <div class="flip"><div class="in2"><div class="f">💗</div><div class="b">Because you're simply you ❤️</div></div></div>
+    </div>
+    <button class="btn" id="toHug">Keep going 💫</button>
+  </div>
+</section>
+
+<!-- 6) Hug card -->
+<section id="hugSec" class="hidden">
+  <div class="wrap">
+    <h2>A little gift 🎁</h2>
+    <p class="sub">Tap the card</p>
+    <div class="hug" id="hug">
+      <div class="t">A hug for now, until I can hold you for real 🤗</div>
+      <svg viewBox="0 0 260 300" aria-hidden="true">
+        <g class="arm l"><line x1="130" y1="150" x2="22" y2="150" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/><path d="M22 150 l-10 -7 M22 150 l-10 7" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="arm r"><line x1="130" y1="150" x2="238" y2="150" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/><path d="M238 150 l10 -7 M238 150 l10 7" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/></g>
+        <path d="M130 130 L130 270" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="130" cy="78" rx="46" ry="52" fill="#fff" stroke="#2b2b2b" stroke-width="4"/>
+        <path d="M108 72c0-6 8-6 8 0c0-6 8-6 8 0c0 8-8 12-8 14c0-2-8-6-8-14z" fill="#e0243c" transform="translate(-2,0)"/>
+        <path d="M136 72c0-6 8-6 8 0c0-6 8-6 8 0c0 8-8 12-8 14c0-2-8-6-8-14z" fill="#e0243c" transform="translate(-2,0)"/>
+        <ellipse cx="106" cy="98" rx="9" ry="6" fill="#f4a3b5" opacity=".8"/>
+        <ellipse cx="156" cy="98" rx="9" ry="6" fill="#f4a3b5" opacity=".8"/>
+        <path d="M118 104 q12 12 24 0" stroke="#2b2b2b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="love">I love you, Salwa ♥</div>
+    </div>
+    <p class="hint-tap" id="hugTip">👆 Tap to open his arms</p>
+    <button class="btn hidden" id="toCipher">Keep going 💫</button>
+  </div>
+</section>
+
+<!-- 7) Cipher -->
+<section id="cipherSec" class="hidden">
+  <div class="wrap">
+    <h2>You made me a secret code...</h2>
+    <p class="sub">Now it's your turn 😉 Decode this to unlock the final surprise</p>
+    <div class="cipher" id="cipherText">...</div>
+    <input class="ans" id="ans" placeholder="Type the answer here" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="msg" id="msg"></div>
+    <button class="btn" id="check">Unlock 🔓</button><br>
+    <button class="ghost" id="hintBtn">Need a hint?</button>
+    <p class="sub" id="hint" style="margin-top:6px"></p>
+  </div>
+</section>
+
+<!-- 8) Cake and finale -->
+<section id="cakeSec" class="hidden">
+  <div class="wrap">
+    <h2>Make a wish... 🕯️</h2>
+    <p class="sub">Then tap to blow out the candles</p>
+    <div class="cake" id="cake">
+      <div class="plate"></div><div class="l1"></div><div class="l2"></div><div class="drip"></div>
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+    </div>
+    <button class="btn" id="blow">Blow out the candles 💨</button>
+
+    <div class="final hidden" id="finalBox">
+      <h1>Happy Birthday, Salwa 🎂</h1>
+      <p>May God make all your wishes come true, fill every day with joy, and bring us together in a home full of love and light. I love you more than words can say.</p>
+      <p class="script" style="font-size:2.3rem; margin:6px 0">Forever yours, Mahmoud ❤️</p>
+      <button class="btn" id="giftBtn">Click here 🎁</button>
+      <div class="gift-box hidden" id="giftBox">
+        <img src="photos/sticker.jpg" alt="Me waiting for my real hug">
+        Me, waiting to give you your real gift and a real hug 🥺💝
+      </div>
+    </div>
+  </div>
+</section>
+<footer>Made with love by Mahmoud ❤️</footer>
+
+<script>
+/* ===== Settings you can edit ===== */
+const START_DATE = new Date("2025-10-27T00:00:00"); // the day your story began
+const SECRET = "forever yours";                     // the answer to the code (keep it in English)
+const SHIFT = 3;                                    // cipher key (same as her email)
+/* ================================= */
+
+const $ = s => document.querySelector(s);
+const bgm = $("#bgm"), muteBtn = $("#mute");
+
+function show(id){
+  const el = $(id); el.classList.remove("hidden"); el.classList.add("in");
+  setTimeout(()=> el.scrollIntoView({behavior:"smooth", block:"start"}), 60);
+}
+function caesar(s, k){
+  return s.split("").map(ch=>{
+    const c = ch.toLowerCase();
+    if (c >= "a" && c <= "z") return String.fromCharCode((c.charCodeAt(0)-97+k+26)%26+97);
+    return ch;
+  }).join("");
+}
+
+/* Floating hearts */
+const bg = $("#bg"), hearts = ["💗","💖","✨","❤️","💕","🌸"];
+setInterval(()=>{
+  if (document.hidden) return;
+  const h = document.createElement("span");
+  h.className = "fh"; h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = Math.random()*100 + "vw"; h.style.fontSize = 14 + Math.random()*20 + "px";
+  h.style.animationDuration = 7 + Math.random()*7 + "s";
+  bg.appendChild(h); setTimeout(()=>h.remove(), 15000);
+}, 700);
+
+/* Confetti */
+const confE = ["🎉","🎊","✨","💖","🎈","🌸","❤️","⭐"];
+function confetti(n=70){
+  for(let i=0;i<n;i++){
+    const s = document.createElement("span"); s.className = "conf";
+    s.textContent = confE[Math.floor(Math.random()*confE.length)];
+    s.style.left = Math.random()*100 + "vw"; s.style.fontSize = 16 + Math.random()*16 + "px";
+    s.style.animationDuration = 2.6 + Math.random()*3 + "s"; s.style.animationDelay = Math.random()*.9 + "s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 7500);
+  }
+}
+
+/* Music */
+function startMusic(){
+  bgm.volume = .6;
+  bgm.play().then(()=>{ muteBtn.style.display = "block"; }).catch(()=>{});
+}
+muteBtn.addEventListener("click", ()=>{ bgm.muted = !bgm.muted; muteBtn.textContent = bgm.muted ? "🔇" : "🔊"; });
+
+/* 1) Open the envelope */
+$("#openBtn").addEventListener("click", ()=>{
+  startMusic();
+  $("#openBtn").style.display = "none";
+  $("#env").classList.add("open");
+  setTimeout(()=>{
+    $("#intro").classList.add("hidden");
+    show("#letterSec"); confetti(30);
+    const lines = document.querySelectorAll(".letter .line");
+    lines.forEach((p,i)=> setTimeout(()=> p.classList.add("on"), 700 + i*1800));
+    setTimeout(()=>{ $("#toPhotos").classList.remove("hidden"); $("#toPhotos").scrollIntoView({behavior:"smooth", block:"center"}); }, 700 + lines.length*1800);
+  }, 1700);
+});
+
+/* Navigation */
+$("#toPhotos").onclick = ()=>{ $("#toPhotos").remove(); show("#photos"); };
+$("#toCount").onclick  = ()=>{ $("#toCount").remove();  show("#memories"); };
+$("#toCounter").onclick= ()=>{ $("#toCounter").remove();show("#counter"); };
+$("#toReasons").onclick= ()=>{ $("#toReasons").remove();show("#reasons"); };
+$("#toHug").onclick    = ()=>{ $("#toHug").remove();    show("#hugSec"); };
+$("#toCipher").onclick = ()=>{ $("#toCipher").remove(); show("#cipherSec"); $("#cipherText").textContent = caesar(SECRET, SHIFT); };
+
+/* Counter */
+const nf = new Intl.NumberFormat("en-US");
+function tick(){
+  let diff = Math.max(0, Date.now() - START_DATE.getTime()) / 1000;
+  const d = Math.floor(diff/86400); diff -= d*86400;
+  const h = Math.floor(diff/3600);  diff -= h*3600;
+  const m = Math.floor(diff/60);    const s = Math.floor(diff - m*60);
+  $("#cd").textContent = nf.format(d); $("#ch").textContent = nf.format(h);
+  $("#cm").textContent = nf.format(m); $("#cs").textContent = nf.format(s);
+}
+tick(); setInterval(tick, 1000);
+
+/* Reasons */
+document.querySelectorAll(".flip").forEach(f=> f.addEventListener("click", ()=> f.classList.toggle("on")));
+
+/* Hug card */
+$("#hug").addEventListener("click", ()=>{
+  const open = $("#hug").classList.toggle("open");
+  if (open){
+    confetti(24); $("#hugTip").textContent = "🤗 A big hug from me to you";
+    $("#toCipher").classList.remove("hidden");
+  }
+});
+
+/* Cipher */
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+function tryAnswer(){
+  const inp = $("#ans");
+  if (norm(inp.value) === norm(SECRET)){
+    $("#msg").textContent = "Yes! 🥰 You're so smart";
+    confetti(40);
+    setTimeout(()=> show("#cakeSec"), 900);
+    $("#check").disabled = true; inp.disabled = true;
+  } else {
+    $("#msg").textContent = "So close... try again 😉";
+    inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+  }
+}
+$("#check").onclick = tryAnswer;
+$("#ans").addEventListener("keydown", e=>{ if (e.key === "Enter") tryAnswer(); });
+let hintStep = 0;
+$("#hintBtn").onclick = ()=>{
+  hintStep++;
+  $("#hint").textContent = hintStep === 1
+    ? "Every letter is shifted " + SHIFT + " places... just like the number in your email 😉"
+    : "The answer is how you signed off in your letter to me ❤️ (two words)";
+};
+
+/* Cake */
+$("#blow").onclick = ()=>{
+  $("#cake").classList.add("out"); $("#blow").style.display = "none";
+  confetti(110);
+  setTimeout(()=>{ $("#finalBox").classList.remove("hidden"); $("#finalBox").classList.add("in"); $("#finalBox").scrollIntoView({behavior:"smooth", block:"center"}); }, 900);
+};
+$("#giftBtn").onclick = ()=>{
+  $("#giftBtn").style.display = "none"; $("#giftBox").classList.remove("hidden"); confetti(80);
+};
+</script>
+</body>
+</html>
